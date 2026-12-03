@@ -22,7 +22,21 @@
 
     .filter, .back, button {
         display: none !important;
+        <a href="{{ route('reports.pdf', ['month' => $month, 'year' => $year]) }}"
+   style="
+       display: inline-block;
+       padding: 10px 18px;
+       background: #dc2626;
+       color: white;
+       border-radius: 8px;
+       text-decoration: none;
+       font-weight: 600;
+   ">
+    ↓ Download PDF
+</a>
     }
+
+
 
     .container {
         max-width: 100%;

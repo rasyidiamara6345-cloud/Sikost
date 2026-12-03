@@ -290,6 +290,12 @@
 
     <aside class="sidebar">
     <div class="brand">Si<span>Kost</span></div>
+    <div style="padding: 15px 0; margin-bottom: 20px; border-bottom: 1px solid #eee;">
+    <strong>Admin SiKost</strong>
+    <p style="font-size: 12px; color: #888; margin-top: 5px;">
+        Administrator
+    </p>
+</div>
 
     <div class="menu-title">Menu Utama</div>
 
@@ -305,6 +311,7 @@
         <a href="{{ route('tenants.index') }}">
             ♙ &nbsp; Data Penghuni
         </a>
+        
 
         <a href="{{ route('payments.index') }}">
             ▤ &nbsp; Pembayaran
@@ -316,9 +323,25 @@
     <div class="menu-title">Pengaturan</div>
 
     <nav class="menu">
-        <a href="#">
-            ⚙ &nbsp; Pengaturan
-        </a>
+        <a href="{{ route('settings.index') }}">
+    ⚙ &nbsp; Pengaturan
+</a>
+
+        <form action="{{ route('logout') }}" method="POST" style="margin-top: 30px;">
+    @csrf
+    <button type="submit" style="
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: #fee2e2;
+        color: #dc2626;
+        font-weight: 600;
+        cursor: pointer;
+    ">
+        ↪ Logout
+    </button>
+</form>
     </nav>
 </aside>
 
@@ -367,6 +390,22 @@
             </div>
 
         </section>
+
+        <div style="
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin: 25px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+">
+    <h3 style="margin-bottom: 20px; color: #1e293b;">
+        Grafik Pemasukan Bulanan
+    </h3>
+
+    <div style="height: 320px;">
+        <canvas id="incomeChart"></canvas>
+    </div>
+</div>
 
         <section class="content-card">
 
@@ -441,4 +480,42 @@
     </main>
 
 </body>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const ctx = document.getElementById('incomeChart');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: @json($chartLabels),
+            datasets: [{
+                label: 'Pemasukan (Rp)',
+                data: @json($chartData),
+                backgroundColor: '#3b82f6',
+                borderRadius: 8,
+                barThickness: 25
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: true
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return 'Rp ' + value.toLocaleString('id-ID');
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
 </html>

@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Kamar - SiKost</title>
+    <a href="{{ route('dashboard') }}"
+   style="display: inline-block; margin: 10px 0 15px; padding: 9px 16px;
+   background: #eef2ff; color: #2563eb; border-radius: 8px;
+   text-decoration: none; font-weight: 600;">
+    ← Kembali ke Dashboard
+</a>
 
     <style>
         * {
@@ -142,6 +148,27 @@
     <div class="header">
         <div>
             <h1>Data Kamar</h1>
+            <form action="{{ route('rooms.index') }}" method="GET"
+    style="display: flex; gap: 10px; margin: 20px 0;">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Cari nomor kamar..."
+        value="{{ $search ?? '' }}"
+        style="padding: 10px 15px; border: 1px solid #ddd; border-radius: 8px; width: 280px;"
+    >
+
+    <button type="submit"
+        style="padding: 10px 20px; background: #2563eb; color: white; border: none; border-radius: 8px; cursor: pointer;">
+        Cari
+    </button>
+
+    <a href="{{ route('rooms.index') }}"
+        style="padding: 10px 20px; background: #eee; color: #333; border-radius: 8px; text-decoration: none;">
+        Reset
+    </a>
+</form>
             <p>Kelola seluruh informasi kamar kos Anda.</p>
         </div>
 

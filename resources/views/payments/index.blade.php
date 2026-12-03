@@ -4,6 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Pembayaran - SiKost</title>
+    <form action="{{ route('payments.index') }}" method="GET"
+    style="display: flex; gap: 10px; margin: 20px 0; flex-wrap: wrap;">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Cari nama penghuni..."
+        value="{{ $search ?? '' }}"
+        style="padding: 10px 15px; border: 1px solid #ddd; border-radius: 8px; width: 230px;"
+    >
+
+    <select name="status"
+        style="padding: 10px 15px; border: 1px solid #ddd; border-radius: 8px;">
+
+        <option value="">Semua Status</option>
+        <option value="lunas" {{ ($status ?? '') == 'lunas' ? 'selected' : '' }}>
+            Lunas
+        </option>
+        <option value="belum_lunas" {{ ($status ?? '') == 'belum_lunas' ? 'selected' : '' }}>
+            Belum Lunas
+        </option>
+    </select>
+
+    <button type="submit"
+        style="padding: 10px 20px; background: #2563eb; color: white; border: none; border-radius: 8px; cursor: pointer;">
+        Filter
+    </button>
+
+    <a href="{{ route('payments.index') }}"
+        style="padding: 10px 20px; background: #eee; color: #333; border-radius: 8px; text-decoration: none;">
+        Reset
+    </a>
+</form>
+
+    <a href="{{ route('dashboard') }}"
+   style="display: inline-block; margin: 10px 0 15px; padding: 9px 16px;
+   background: #eef2ff; color: #2563eb; border-radius: 8px;
+   text-decoration: none; font-weight: 600;">
+    ← Kembali ke Dashboard
+</a>
 
     <style>
         * {

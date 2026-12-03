@@ -8,18 +8,23 @@ use Illuminate\Http\Request;
 class RoomController extends Controller
 {
     // Menampilkan semua data kamar
-    public function index()
-    {
-        $rooms = Room::latest()->get();
+   public function index(Request $request)
+{
+    $search = $request->input('search');
 
-        return view('rooms.index', compact('rooms'));
-    }
+    $rooms = Room::when($search, function ($query, $search) {
+        $query->where('room_number', 'like', "%{$search}%");
+    })
+    ->latest()
+    ->get();
 
-    // Menampilkan halaman tambah kamar
-    public function create()
-    {
-        return view('rooms.create');
-    }
+    return view('rooms.index', compact('rooms', 'search'));
+}
+// Menampilkan halaman tambah kamar
+public function create()
+{
+    return view('rooms.create');
+}
 
     // Menyimpan kamar baru
     public function store(Request $request)

@@ -1,5 +1,6 @@
 <?php
 
+
 namespace App\Http\Controllers;
 
 use App\Models\Tenant;
@@ -9,12 +10,19 @@ use Illuminate\Http\Request;
 class TenantController extends Controller
 {
     // Menampilkan daftar penyewa
-    public function index()
-    {
-        $tenants = Tenant::with('room')->latest()->get();
+   public function index(Request $request)
+{
+    $search = $request->input('search');
 
-        return view('tenants.index', compact('tenants'));
-    }
+    $tenants = Tenant::with('room')
+        ->when($search, function ($query, $search) {
+            $query->where('name', 'like', "%{$search}%");
+        })
+        ->latest()
+        ->get();
+
+    return view('tenants.index', compact('tenants', 'search'));
+}
 
     // Form tambah penyewa
     public function create()

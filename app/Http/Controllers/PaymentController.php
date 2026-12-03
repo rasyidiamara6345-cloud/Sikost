@@ -1,5 +1,6 @@
 <?php
 
+
 namespace App\Http\Controllers;
 
 use App\Models\Payment;
@@ -8,15 +9,29 @@ use Illuminate\Http\Request;
 
 class PaymentController extends Controller
 {
-    public function index()
-    {
-        $payments = Payment::with('tenant.room')
-            ->latest('payment_date')
-            ->get();
+   public function index(Request $request)
+{
+    $search = $request->input('search');
+    $status = $request->input('status');
 
-        return view('payments.index', compact('payments'));
-    }
+    $payments = Payment::with('tenant.room')
+        ->when($search, function ($query, $search) {
+            $query->whereHas('tenant', function ($tenantQuery) use ($search) {
+                $tenantQuery->where('name', 'like', "%{$search}%");
+            });
+        })
+        ->when($status, function ($query, $status) {
+            $query->where('status', $status);
+        })
+        ->latest('payment_date')
+        ->get();
 
+    return view('payments.index', compact(
+        'payments',
+        'search',
+        'status'
+    ));
+}
     public function create()
     {
         $tenants = Tenant::with('room')->latest()->get();

@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Penyewa - SiKost</title>
+    <a href="{{ route('dashboard') }}"
+   style="display: inline-block; margin: 10px 0 15px; padding: 9px 16px;
+   background: #eef2ff; color: #2563eb; border-radius: 8px;
+   text-decoration: none; font-weight: 600;">
+    ← Kembali ke Dashboard
+</a>
 
     <style>
         * {
@@ -144,6 +150,27 @@
     <div class="header">
         <div>
             <h1>Data Penyewa</h1>
+            <form action="{{ route('tenants.index') }}" method="GET"
+    style="display: flex; gap: 10px; margin: 20px 0;">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Cari nama penghuni..."
+        value="{{ $search ?? '' }}"
+        style="padding: 10px 15px; border: 1px solid #ddd; border-radius: 8px; width: 280px;"
+    >
+
+    <button type="submit"
+        style="padding: 10px 20px; background: #2563eb; color: white; border: none; border-radius: 8px; cursor: pointer;">
+        Cari
+    </button>
+
+    <a href="{{ route('tenants.index') }}"
+        style="padding: 10px 20px; background: #eee; color: #333; border-radius: 8px; text-decoration: none;">
+        Reset
+    </a>
+</form>
             <p>Kelola informasi penghuni rumah kos.</p>
         </div>
 
@@ -202,6 +229,7 @@
                 @empty
                     <tr>
                         <td colspan="7" class="empty">
+                            
                             Belum ada data penyewa.
                             Silakan tambahkan penyewa baru.
                         </td>

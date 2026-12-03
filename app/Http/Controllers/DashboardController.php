@@ -26,13 +26,35 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
+        // Data pemasukan bulanan tahun berjalan
+        $monthlyPayments = Payment::where('status', 'lunas')
+            ->whereYear('payment_date', date('Y'))
+            ->selectRaw("CAST(strftime('%m', payment_date) AS INTEGER) as month, SUM(amount) as total")
+            ->groupBy('month')
+            ->get()
+            ->keyBy('month');
+
+        $chartLabels = [
+            'Januari', 'Februari', 'Maret', 'April',
+            'Mei', 'Juni', 'Juli', 'Agustus',
+            'September', 'Oktober', 'November', 'Desember'
+        ];
+
+        $chartData = [];
+
+        for ($i = 1; $i <= 12; $i++) {
+            $chartData[] = (float) ($monthlyPayments[$i]->total ?? 0);
+        }
+
         return view('dashboard', compact(
             'totalRooms',
             'availableRooms',
             'occupiedRooms',
             'totalTenants',
             'totalPayments',
-            'recentPayments'
+            'recentPayments',
+            'chartLabels',
+            'chartData'
         ));
     }
 }
