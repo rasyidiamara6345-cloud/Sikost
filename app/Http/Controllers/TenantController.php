@@ -1,28 +1,29 @@
 <?php
 
-
 namespace App\Http\Controllers;
 
 use App\Models\Tenant;
 use App\Models\Room;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class TenantController extends Controller
 {
     // Menampilkan daftar penyewa
-   public function index(Request $request)
-{
-    $search = $request->input('search');
+    public function index(Request $request)
+    {
+        $search = $request->input('search');
 
-    $tenants = Tenant::with('room')
-        ->when($search, function ($query, $search) {
-            $query->where('name', 'like', "%{$search}%");
-        })
-        ->latest()
-        ->get();
+        $tenants = Tenant::with('room')
+            ->when($search, function ($query, $search) {
+                $query->where('name', 'like', "%{$search}%");
+            })
+            ->latest()
+            ->get();
 
-    return view('tenants.index', compact('tenants', 'search'));
-}
+        return view('tenants.index', compact('tenants', 'search'));
+    }
 
     // Form tambah penyewa
     public function create()
@@ -44,19 +45,22 @@ class TenantController extends Controller
             'start_date' => 'required|date',
         ]);
 
-        $room = Room::findOrFail($validated['room_id']);
+        DB::transaction(function () use ($validated) {
+            $room = Room::whereKey($validated['room_id'])
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        if ($room->status !== 'tersedia') {
-            return back()
-                ->withInput()
-                ->withErrors(['room_id' => 'Kamar tersebut sudah terisi.']);
-        }
+            // Pastikan kamar belum memiliki penghuni
+            if (Tenant::where('room_id', $room->id)->exists()) {
+                throw ValidationException::withMessages([
+                    'room_id' => 'Kamar tersebut sudah memiliki penghuni.',
+                ]);
+            }
 
-        $tenant = Tenant::create($validated);
+            Tenant::create($validated);
 
-        $room->update([
-            'status' => 'terisi',
-        ]);
+            $this->syncRoomStatus($room);
+        });
 
         return redirect()
             ->route('tenants.index')
@@ -93,53 +97,80 @@ class TenantController extends Controller
             'start_date' => 'required|date',
         ]);
 
-        $newRoom = Room::findOrFail($validated['room_id']);
+        DB::transaction(function () use ($validated, $tenant) {
+            $currentTenant = Tenant::whereKey($tenant->id)
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        if (
-            $newRoom->id != $tenant->room_id &&
-            $newRoom->status !== 'tersedia'
-        ) {
-            return back()
-                ->withInput()
-                ->withErrors(['room_id' => 'Kamar tersebut sudah terisi.']);
-        }
+            $oldRoom = Room::whereKey($currentTenant->room_id)
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        $oldRoom = Room::findOrFail($tenant->room_id);
+            $newRoom = Room::whereKey($validated['room_id'])
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        $tenant->update($validated);
+            // Periksa apakah kamar tujuan sudah memiliki penghuni lain
+            if (
+                $newRoom->id != $oldRoom->id &&
+                Tenant::where('room_id', $newRoom->id)
+                    ->where('id', '!=', $currentTenant->id)
+                    ->exists()
+            ) {
+                throw ValidationException::withMessages([
+                    'room_id' => 'Kamar tersebut sudah memiliki penghuni.',
+                ]);
+            }
 
-        if ($oldRoom->id != $newRoom->id) {
-            $oldRoom->update(['status' => 'tersedia']);
-            $newRoom->update(['status' => 'terisi']);
-        }
+            $currentTenant->update($validated);
+
+            // Perbarui status kamar lama dan kamar baru
+            $this->syncRoomStatus($oldRoom);
+            $this->syncRoomStatus($newRoom);
+        });
 
         return redirect()
             ->route('tenants.index')
             ->with('success', 'Data penyewa berhasil diperbarui.');
     }
 
-   public function destroy(Tenant $tenant)
-{
-    // Periksa apakah penghuni memiliki riwayat pembayaran
-    if ($tenant->payments()->exists()) {
+    // Menghapus data penyewa
+    public function destroy(Tenant $tenant)
+    {
+        // Periksa riwayat pembayaran
+        if ($tenant->payments()->exists()) {
+            return redirect()
+                ->route('tenants.index')
+                ->with('error', 'Penghuni tidak dapat dihapus karena masih memiliki riwayat pembayaran.');
+        }
+
+        DB::transaction(function () use ($tenant) {
+            $currentTenant = Tenant::whereKey($tenant->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $room = Room::whereKey($currentTenant->room_id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $currentTenant->delete();
+
+            // Status kamar dihitung ulang setelah penghuni dihapus
+            $this->syncRoomStatus($room);
+        });
+
         return redirect()
             ->route('tenants.index')
-            ->with('error', 'Penghuni tidak dapat dihapus karena masih memiliki riwayat pembayaran.');
+            ->with('success', 'Data penyewa berhasil dihapus.');
     }
 
-    // Ambil data kamar
-    $room = Room::findOrFail($tenant->room_id);
-
-    // Hapus data penghuni
-    $tenant->delete();
-
-    // Ubah status kamar menjadi tersedia
-    $room->update([
-        'status' => 'tersedia',
-    ]);
-
-    return redirect()
-        ->route('tenants.index')
-        ->with('success', 'Data penyewa berhasil dihapus.');
-}
+    // Menyesuaikan status kamar berdasarkan data penghuni
+    private function syncRoomStatus(Room $room)
+    {
+        $room->update([
+            'status' => Tenant::where('room_id', $room->id)->exists()
+                ? 'terisi'
+                : 'tersedia',
+        ]);
+    }
 }

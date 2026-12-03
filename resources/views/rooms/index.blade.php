@@ -121,6 +121,15 @@
             margin-bottom: 20px;
         }
 
+        .error {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 13px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #fecaca;
+}
+
         @media(max-width: 700px) {
             body {
                 padding: 18px;
@@ -178,10 +187,16 @@
     </div>
 
     @if(session('success'))
-        <div class="success">
-            {{ session('success') }}
-        </div>
-    @endif
+    <div class="success">
+        {{ session('success') }}
+    </div>
+@endif
+
+@if(session('error'))
+    <div class="error">
+        {{ session('error') }}
+    </div>
+@endif
 
     <div class="card">
         <h2>Daftar Kamar</h2>
