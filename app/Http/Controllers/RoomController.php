@@ -1,0 +1,79 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Room;
+use Illuminate\Http\Request;
+
+class RoomController extends Controller
+{
+    // Menampilkan semua data kamar
+    public function index()
+    {
+        $rooms = Room::latest()->get();
+
+        return view('rooms.index', compact('rooms'));
+    }
+
+    // Menampilkan halaman tambah kamar
+    public function create()
+    {
+        return view('rooms.create');
+    }
+
+    // Menyimpan kamar baru
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'room_number' => 'required|string|max:255|unique:rooms,room_number',
+            'price' => 'required|numeric|min:0',
+            'facilities' => 'nullable|string',
+            'status' => 'required|in:tersedia,terisi',
+        ]);
+
+        Room::create($validated);
+
+        return redirect()
+            ->route('rooms.index')
+            ->with('success', 'Data kamar berhasil ditambahkan.');
+    }
+
+    // Menampilkan detail kamar
+    public function show(Room $room)
+    {
+        return view('rooms.show', compact('room'));
+    }
+
+    // Menampilkan halaman edit kamar
+    public function edit(Room $room)
+    {
+        return view('rooms.edit', compact('room'));
+    }
+
+    // Memperbarui data kamar
+    public function update(Request $request, Room $room)
+    {
+        $validated = $request->validate([
+            'room_number' => 'required|string|max:255|unique:rooms,room_number,' . $room->id,
+            'price' => 'required|numeric|min:0',
+            'facilities' => 'nullable|string',
+            'status' => 'required|in:tersedia,terisi',
+        ]);
+
+        $room->update($validated);
+
+        return redirect()
+            ->route('rooms.index')
+            ->with('success', 'Data kamar berhasil diperbarui.');
+    }
+
+    // Menghapus data kamar
+    public function destroy(Room $room)
+    {
+        $room->delete();
+
+        return redirect()
+            ->route('rooms.index')
+            ->with('success', 'Data kamar berhasil dihapus.');
+    }
+}
