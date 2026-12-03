@@ -4,19 +4,21 @@
 
 SiKost adalah aplikasi berbasis web yang dikembangkan menggunakan Laravel 13 untuk membantu pengelolaan rumah kos. Aplikasi ini dirancang untuk memudahkan admin dalam mengelola data kamar, penghuni, pembayaran, serta laporan pemasukan secara terstruktur dan efisien.
 
-Dengan SiKost, proses administrasi rumah kos dapat dilakukan melalui satu sistem yang terintegrasi.
+Dengan SiKost, proses administrasi rumah kos dapat dilakukan melalui satu sistem yang terintegrasi sehingga pengelolaan data menjadi lebih mudah, cepat, dan terorganisir.
 
 ## 2. Fitur Utama
 
-- **Login Admin:** Autentikasi untuk membatasi akses aplikasi.
-- **Dashboard:** Menampilkan ringkasan jumlah kamar, kamar tersedia, kamar terisi, penghuni, dan grafik pemasukan bulanan.
-- **Manajemen Kamar:** Menambah, melihat, mengubah, dan menghapus data kamar.
-- **Manajemen Penghuni:** Mengelola data penghuni dan kamar yang ditempati.
+- **Login dan Logout Admin:** Autentikasi untuk membatasi akses aplikasi agar hanya admin yang dapat mengelola sistem.
+- **Dashboard:** Menampilkan ringkasan jumlah kamar, kamar tersedia, kamar terisi, jumlah penghuni, grafik pemasukan bulanan, dan lima transaksi terbaru.
+- **Manajemen Kamar:** Menambah, melihat, mengubah, menghapus, dan mencari data kamar.
+- **Manajemen Penghuni:** Mengelola data penghuni, informasi pribadi, serta kamar yang ditempati.
 - **Manajemen Pembayaran:** Mengelola transaksi pembayaran kos, jumlah pembayaran, tanggal, bulan, dan status pembayaran.
-- **Pencarian dan Filter:** Mencari data kamar, penghuni, serta pembayaran berdasarkan status.
-- **Laporan:** Menampilkan laporan pembayaran berdasarkan bulan dan tahun.
+- **Pencarian dan Filter:** Mencari data kamar berdasarkan nomor kamar, penghuni berdasarkan nama, serta pembayaran berdasarkan nama penghuni dan status pembayaran.
+- **Laporan:** Menampilkan laporan pembayaran berdasarkan bulan dan tahun, termasuk ringkasan pemasukan serta status pembayaran.
 - **Export PDF:** Mengunduh laporan pembayaran dalam format PDF.
-- **Pengaturan:** Menampilkan informasi admin dan informasi aplikasi.
+- **Edit Profil Admin:** Mengubah nama dan alamat email akun Admin.
+- **Ganti Password Admin:** Mengubah password dengan melakukan verifikasi password lama dan konfirmasi password baru.
+- **Pengaturan Aplikasi:** Menampilkan informasi akun Admin dan informasi aplikasi.
 
 ## 3. Teknologi yang Digunakan
 
@@ -105,13 +107,37 @@ php artisan migrate
 
 Perintah ini akan membuat tabel-tabel yang diperlukan oleh aplikasi.
 
-### Langkah 8 — Menjalankan Aplikasi
+### Langkah 8 — Membuat Akun Admin
+
+Setelah migrasi selesai, jalankan:
+
+```bash
+php artisan tinker
+```
+
+Kemudian masukkan kode berikut:
+
+```php
+\App\Models\User::create([
+    'name' => 'Admin SiKost',
+    'email' => 'admin@sikost.com',
+    'password' => bcrypt('admin123'),
+]);
+```
+
+Setelah akun berhasil dibuat, keluar dari Tinker:
+
+```php
+exit
+```
+
+### Langkah 9 — Menjalankan Aplikasi
 
 ```bash
 php artisan serve
 ```
 
-### Langkah 9 — Membuka Aplikasi
+### Langkah 10 — Membuka Aplikasi
 
 Buka browser dan akses alamat berikut:
 
@@ -119,11 +145,19 @@ Buka browser dan akses alamat berikut:
 http://127.0.0.1:8000
 ```
 
-Login menggunakan akun Admin yang sudah dibuat dan dikonfigurasi pada aplikasi.
+## 6. Informasi Login Admin
 
-## 6. Alur Kerja Penggunaan Aplikasi
+Gunakan akun berikut untuk masuk ke aplikasi setelah akun Admin dibuat melalui langkah instalasi.
 
-Berikut langkah-langkah penggunaan SiKost dari awal sampai proses pembuatan laporan.
+| Keterangan | Informasi |
+|---|---|
+| Email | admin@sikost.com |
+| Password | admin123 |
+| Hak Akses | Admin |
+
+**Catatan keamanan:** Kredensial di atas merupakan akun awal untuk keperluan demonstrasi dan pengujian. Segera ganti password melalui menu Pengaturan setelah berhasil login.
+
+## 7. Alur Kerja Penggunaan Aplikasi
 
 ### Langkah 1 — Login Admin
 
@@ -220,44 +254,55 @@ Jika admin ingin menyimpan laporan:
 5. Sistem menghasilkan file PDF.
 6. Admin dapat mengunduh dan membuka file laporan tersebut.
 
-### Langkah 8 — Mengakses Pengaturan dan Logout
+### Langkah 8 — Mengakses Pengaturan
 
-- Admin memilih menu Pengaturan untuk melihat informasi akun dan aplikasi.
-- Setelah selesai menggunakan aplikasi, admin menekan tombol Logout.
-- Sistem mengakhiri sesi login dan mengarahkan admin kembali ke halaman login.
+Admin memilih menu **Pengaturan**.
 
-## 7. Alur Proses Sistem
+Pada halaman ini admin dapat:
+
+- Melihat informasi akun Admin.
+- Mengubah nama Admin.
+- Mengubah alamat email Admin.
+- Mengganti password dengan memasukkan password lama.
+- Memasukkan password baru dan konfirmasi password baru.
+- Melihat informasi aplikasi.
+
+### Langkah 9 — Logout
+
+Setelah selesai menggunakan aplikasi, admin menekan tombol Logout. Sistem mengakhiri sesi login dan mengarahkan admin kembali ke halaman login.
+
+## 8. Alur Proses Sistem
 
 Secara umum, hubungan proses pengelolaan data pada SiKost adalah:
 
 ```text
-Login Admin
-     |
-     v
-  Dashboard
-     |
-     v
-  Data Kamar
-     |
-     v
- Data Penghuni
-     |
-     v
-  Pembayaran
-     |
-     v
-   Laporan
-     |
-     v
- Export PDF
-     |
-     v
-    Logout
+          Login Admin
+               |
+               v
+           Dashboard
+               |
+       +-------+-------+
+       |       |       |
+       v       v       v
+  Data Kamar  Data    Pengaturan
+             Penghuni    Admin
+               |
+               v
+           Pembayaran
+               |
+               v
+             Laporan
+               |
+               v
+           Export PDF
+               |
+               v
+             Logout
 ```
 
 Data yang dimasukkan pada setiap proses disimpan dalam database SQLite dan digunakan untuk menampilkan informasi pada Dashboard maupun Laporan.
 
-## 8. Pengembang
+## 9. Pengembang
 
 **Nama:** Rasyidi Amara
 
@@ -267,6 +312,6 @@ Data yang dimasukkan pada setiap proses disimpan dalam database SQLite dan digun
 
 **Repository:** https://github.com/rasyidiamara6345-cloud/Sikost
 
-## 9. Lisensi
+## 10. Lisensi
 
 Proyek ini dikembangkan untuk keperluan pembelajaran dan tugas akademik.
