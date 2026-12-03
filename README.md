@@ -1,19 +1,25 @@
 # SiKost — Sistem Informasi Pengelolaan Rumah Kos
 
-## Deskripsi
-SiKost adalah aplikasi berbasis web yang dikembangkan menggunakan Laravel 13 untuk membantu pengelolaan rumah kos. Aplikasi ini memudahkan admin dalam mengelola data kamar, penghuni, pembayaran, serta laporan pemasukan.
+## 1. Deskripsi
 
-## Fitur Utama
+SiKost adalah aplikasi berbasis web yang dikembangkan menggunakan Laravel 13 untuk membantu pengelolaan rumah kos. Aplikasi ini dirancang untuk memudahkan admin dalam mengelola data kamar, penghuni, pembayaran, serta laporan pemasukan secara terstruktur dan efisien.
+
+Dengan SiKost, proses administrasi rumah kos dapat dilakukan melalui satu sistem yang terintegrasi.
+
+## 2. Fitur Utama
+
 - **Login Admin:** Autentikasi untuk membatasi akses aplikasi.
-- **Dashboard:** Menampilkan ringkasan data kamar, penghuni, pembayaran, dan grafik pemasukan bulanan.
+- **Dashboard:** Menampilkan ringkasan jumlah kamar, kamar tersedia, kamar terisi, penghuni, dan grafik pemasukan bulanan.
 - **Manajemen Kamar:** Menambah, melihat, mengubah, dan menghapus data kamar.
 - **Manajemen Penghuni:** Mengelola data penghuni dan kamar yang ditempati.
-- **Manajemen Pembayaran:** Mengelola pembayaran kos, status lunas, dan belum lunas.
-- **Pencarian dan Filter:** Mencari data kamar, penghuni, dan pembayaran.
+- **Manajemen Pembayaran:** Mengelola transaksi pembayaran kos, jumlah pembayaran, tanggal, bulan, dan status pembayaran.
+- **Pencarian dan Filter:** Mencari data kamar, penghuni, serta pembayaran berdasarkan status.
 - **Laporan:** Menampilkan laporan pembayaran berdasarkan bulan dan tahun.
 - **Export PDF:** Mengunduh laporan pembayaran dalam format PDF.
+- **Pengaturan:** Menampilkan informasi admin dan informasi aplikasi.
 
-## Teknologi yang Digunakan
+## 3. Teknologi yang Digunakan
+
 - Laravel 13
 - PHP 8.5
 - SQLite
@@ -25,70 +31,242 @@ SiKost adalah aplikasi berbasis web yang dikembangkan menggunakan Laravel 13 unt
 - Composer
 - Git dan GitHub
 
-## Persyaratan Sistem
+## 4. Persyaratan Sistem
+
+Sebelum menjalankan aplikasi, pastikan perangkat sudah memiliki:
+
 - PHP 8.2 atau lebih baru
 - Composer
 - Git
 - Web browser
+- Visual Studio Code (opsional)
 
-## Cara Instalasi dan Menjalankan
+## 5. Cara Instalasi dan Menjalankan Aplikasi
 
-1. Clone repository:
+### Langkah 1 — Clone Repository
 
-   ```bash
-   git clone https://github.com/rasyidiamara6345-cloud/Sikost.git
-   ```
+Buka terminal atau PowerShell, kemudian jalankan:
 
-2. Masuk ke folder proyek:
+```bash
+git clone https://github.com/rasyidiamara6345-cloud/Sikost.git
+```
 
-   ```bash
-   cd Sikost
-   ```
+### Langkah 2 — Masuk ke Folder Proyek
 
-3. Install dependencies:
+```bash
+cd Sikost
+```
 
-   ```bash
-   composer install
-   ```
+### Langkah 3 — Install Dependencies
 
-4. Buat file environment:
+```bash
+composer install
+```
 
-   ```bash
-   copy .env.example .env
-   ```
+### Langkah 4 — Membuat File Environment
 
-5. Generate application key:
+Salin file `.env.example` menjadi `.env`:
 
-   ```bash
-   php artisan key:generate
-   ```
+```powershell
+copy .env.example .env
+```
 
-6. Pastikan file database SQLite tersedia di `database/database.sqlite`. Jika belum ada, buat file tersebut.
+### Langkah 5 — Generate Application Key
 
-7. Jalankan migrasi database:
+```bash
+php artisan key:generate
+```
 
-   ```bash
-   php artisan migrate
-   ```
+### Langkah 6 — Menyiapkan Database SQLite
 
-8. Jalankan aplikasi:
+Pastikan file database tersedia di:
 
-   ```bash
-   php artisan serve
-   ```
+```text
+database/database.sqlite
+```
 
-9. Buka browser dan akses:
+Jika belum tersedia, buat file kosong tersebut melalui PowerShell:
 
-   ```text
-   http://127.0.0.1:8000
-   ```
+```powershell
+New-Item database/database.sqlite -ItemType File
+```
 
-## Pengembang
+Pastikan konfigurasi database pada `.env` menggunakan SQLite:
+
+```env
+DB_CONNECTION=sqlite
+```
+
+### Langkah 7 — Menjalankan Migrasi Database
+
+```bash
+php artisan migrate
+```
+
+Perintah ini akan membuat tabel-tabel yang diperlukan oleh aplikasi.
+
+### Langkah 8 — Menjalankan Aplikasi
+
+```bash
+php artisan serve
+```
+
+### Langkah 9 — Membuka Aplikasi
+
+Buka browser dan akses alamat berikut:
+
+```text
+http://127.0.0.1:8000
+```
+
+Login menggunakan akun Admin yang sudah dibuat dan dikonfigurasi pada aplikasi.
+
+## 6. Alur Kerja Penggunaan Aplikasi
+
+Berikut langkah-langkah penggunaan SiKost dari awal sampai proses pembuatan laporan.
+
+### Langkah 1 — Login Admin
+
+- Admin membuka aplikasi melalui browser.
+- Sistem menampilkan halaman login.
+- Admin memasukkan email dan password.
+- Jika data login benar, sistem mengarahkan admin ke halaman Dashboard.
+- Jika data login salah, sistem menampilkan pesan kesalahan.
+
+### Langkah 2 — Melihat Dashboard
+
+Setelah berhasil login, admin akan melihat halaman Dashboard yang berisi:
+
+- Total seluruh kamar.
+- Jumlah kamar yang tersedia.
+- Jumlah kamar yang sudah terisi.
+- Total penghuni.
+- Grafik pemasukan bulanan.
+- Lima transaksi pembayaran terbaru.
+
+Informasi pada Dashboard diperbarui berdasarkan data yang tersimpan di database.
+
+### Langkah 3 — Mengelola Data Kamar
+
+Admin memilih menu **Data Kamar**.
+
+Pada halaman ini admin dapat:
+
+1. Melihat daftar kamar yang tersedia dan terisi.
+2. Menambahkan kamar baru.
+3. Mengisi nomor kamar, harga sewa, fasilitas, dan status kamar.
+4. Mengubah informasi kamar jika terdapat perubahan.
+5. Menghapus data kamar sesuai ketentuan sistem.
+6. Mencari kamar berdasarkan nomor kamar.
+
+Data kamar yang sudah disimpan akan digunakan ketika admin menambahkan penghuni.
+
+### Langkah 4 — Mengelola Data Penghuni
+
+Admin memilih menu **Data Penghuni**.
+
+Langkah penggunaannya:
+
+1. Admin membuka halaman Data Penghuni.
+2. Admin memilih tombol Tambah Penghuni.
+3. Admin mengisi nama, nomor telepon, email (jika ada), alamat, dan tanggal mulai menempati kos.
+4. Admin memilih kamar yang masih tersedia.
+5. Admin menyimpan data penghuni.
+6. Sistem menghubungkan penghuni dengan kamar yang dipilih.
+7. Status kamar berubah menjadi terisi.
+
+Admin juga dapat mencari, melihat, mengubah, dan menghapus data penghuni sesuai ketentuan sistem. Penghuni yang memiliki riwayat pembayaran tidak dapat dihapus agar data transaksi tetap terjaga.
+
+### Langkah 5 — Mengelola Pembayaran
+
+Admin memilih menu **Pembayaran**.
+
+Langkah penggunaannya:
+
+1. Admin membuka halaman Pembayaran.
+2. Admin memilih tombol Tambah Pembayaran.
+3. Admin memilih nama penghuni.
+4. Admin mengisi jumlah pembayaran.
+5. Admin menentukan tanggal pembayaran.
+6. Admin mengisi bulan pembayaran.
+7. Admin menentukan status pembayaran, yaitu Lunas atau Belum Lunas.
+8. Admin menyimpan transaksi.
+
+Sistem menyimpan transaksi pembayaran dan menampilkannya pada daftar pembayaran.
+
+Admin juga dapat mencari pembayaran berdasarkan nama penghuni serta memfilter transaksi berdasarkan status pembayaran.
+
+### Langkah 6 — Melihat Laporan
+
+Admin memilih menu **Laporan**.
+
+Pada halaman ini admin dapat:
+
+1. Melihat daftar transaksi pembayaran.
+2. Memilih bulan untuk menampilkan laporan berdasarkan bulan tertentu.
+3. Memilih tahun untuk menampilkan laporan berdasarkan tahun tertentu.
+4. Melihat total pemasukan dari pembayaran yang berstatus lunas.
+5. Melihat jumlah pembayaran lunas dan belum lunas.
+6. Melihat ringkasan jumlah kamar dan penghuni.
+
+### Langkah 7 — Mengunduh Laporan PDF
+
+Jika admin ingin menyimpan laporan:
+
+1. Admin membuka halaman Laporan.
+2. Admin menentukan filter bulan dan tahun jika diperlukan.
+3. Admin menekan tombol Export PDF.
+4. Sistem memproses data laporan.
+5. Sistem menghasilkan file PDF.
+6. Admin dapat mengunduh dan membuka file laporan tersebut.
+
+### Langkah 8 — Mengakses Pengaturan dan Logout
+
+- Admin memilih menu Pengaturan untuk melihat informasi akun dan aplikasi.
+- Setelah selesai menggunakan aplikasi, admin menekan tombol Logout.
+- Sistem mengakhiri sesi login dan mengarahkan admin kembali ke halaman login.
+
+## 7. Alur Proses Sistem
+
+Secara umum, hubungan proses pengelolaan data pada SiKost adalah:
+
+```text
+Login Admin
+     |
+     v
+  Dashboard
+     |
+     v
+  Data Kamar
+     |
+     v
+ Data Penghuni
+     |
+     v
+  Pembayaran
+     |
+     v
+   Laporan
+     |
+     v
+ Export PDF
+     |
+     v
+    Logout
+```
+
+Data yang dimasukkan pada setiap proses disimpan dalam database SQLite dan digunakan untuk menampilkan informasi pada Dashboard maupun Laporan.
+
+## 8. Pengembang
+
 **Nama:** Rasyidi Amara
 
 **Proyek:** Personal Project Laravel 13
 
 **Aplikasi:** SiKost — Sistem Informasi Pengelolaan Rumah Kos Berbasis Web
 
-## Lisensi
+**Repository:** https://github.com/rasyidiamara6345-cloud/Sikost
+
+## 9. Lisensi
+
 Proyek ini dikembangkan untuk keperluan pembelajaran dan tugas akademik.
