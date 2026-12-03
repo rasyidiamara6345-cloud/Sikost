@@ -10,7 +10,7 @@ Dengan SiKost, proses administrasi rumah kos dapat dilakukan melalui satu sistem
 
 - **Login dan Logout Admin:** Autentikasi untuk membatasi akses aplikasi agar hanya admin yang dapat mengelola sistem.
 - **Dashboard:** Menampilkan ringkasan jumlah kamar, kamar tersedia, kamar terisi, jumlah penghuni, grafik pemasukan bulanan, dan lima transaksi terbaru.
-- **Manajemen Kamar:** Menambah, melihat, mengubah, menghapus, dan mencari data kamar.
+- **Manajemen Kamar:** Menambah, melihat, mengubah, menghapus, dan mencari data kamar. Status kamar tersedia atau terisi diperbarui secara otomatis berdasarkan data penghuni.
 - **Manajemen Penghuni:** Mengelola data penghuni, informasi pribadi, serta kamar yang ditempati.
 - **Manajemen Pembayaran:** Mengelola transaksi pembayaran kos, jumlah pembayaran, tanggal, bulan, dan status pembayaran.
 - **Pencarian dan Filter:** Mencari data kamar berdasarkan nomor kamar, penghuni berdasarkan nama, serta pembayaran berdasarkan nama penghuni dan status pembayaran.
@@ -37,7 +37,7 @@ Dengan SiKost, proses administrasi rumah kos dapat dilakukan melalui satu sistem
 
 Sebelum menjalankan aplikasi, pastikan perangkat sudah memiliki:
 
-- PHP 8.2 atau lebih baru
+- PHP 8.3 atau lebih baru
 - Composer
 - Git
 - Web browser
@@ -152,7 +152,7 @@ Gunakan akun berikut untuk masuk ke aplikasi setelah akun Admin dibuat melalui l
 | Keterangan | Informasi |
 |---|---|
 | Email | admin@sikost.com |
-| Password | admin123 |
+| Password awal | admin123 |
 | Hak Akses | Admin |
 
 **Catatan keamanan:** Kredensial di atas merupakan akun awal untuk keperluan demonstrasi dan pengujian. Segera ganti password melalui menu Pengaturan setelah berhasil login.
@@ -188,12 +188,13 @@ Pada halaman ini admin dapat:
 
 1. Melihat daftar kamar yang tersedia dan terisi.
 2. Menambahkan kamar baru.
-3. Mengisi nomor kamar, harga sewa, fasilitas, dan status kamar.
+3. Mengisi nomor kamar, harga sewa, dan fasilitas kamar.
 4. Mengubah informasi kamar jika terdapat perubahan.
 5. Menghapus data kamar sesuai ketentuan sistem.
 6. Mencari kamar berdasarkan nomor kamar.
+7. Melihat status kamar yang diperbarui secara otomatis berdasarkan data penghuni.
 
-Data kamar yang sudah disimpan akan digunakan ketika admin menambahkan penghuni.
+Data kamar yang sudah disimpan akan digunakan ketika admin menambahkan penghuni. Jika kamar ditempati penghuni, statusnya berubah menjadi terisi. Jika tidak lagi ditempati, statusnya berubah menjadi tersedia.
 
 ### Langkah 4 — Mengelola Data Penghuni
 
