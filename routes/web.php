@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\PaymentController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
@@ -17,3 +18,7 @@ Route::resource('tenants', TenantController::class);
 
 // CRUD Data Pembayaran
 Route::resource('payments', PaymentController::class);
+
+// Laporan
+Route::get('/reports', [ReportController::class, 'index'])
+    ->name('reports.index');

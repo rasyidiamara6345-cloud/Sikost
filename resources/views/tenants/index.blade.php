@@ -129,6 +129,18 @@
 <body>
 <div class="container">
 
+    @if (session('success'))
+        <div style="background:#dcfce7; color:#166534; padding:12px 16px; border-radius:8px; margin-bottom:18px;">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if (session('error'))
+        <div style="background:#fee2e2; color:#991b1b; padding:12px 16px; border-radius:8px; margin-bottom:18px;">
+            {{ session('error') }}
+        </div>
+    @endif
+
     <div class="header">
         <div>
             <h1>Data Penyewa</h1>

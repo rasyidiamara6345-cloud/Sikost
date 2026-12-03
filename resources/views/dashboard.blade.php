@@ -289,24 +289,38 @@
 <body>
 
     <aside class="sidebar">
-        <div class="brand">Si<span>Kost</span></div>
+    <div class="brand">Si<span>Kost</span></div>
 
-        <div class="menu-title">Menu Utama</div>
+    <div class="menu-title">Menu Utama</div>
 
-        <nav class="menu">
-            <a href="/" class="active">▦ &nbsp; Dashboard</a>
-            <a href="#">▣ &nbsp; Data Kamar</a>
-            <a href="#">♙ &nbsp; Data Penghuni</a>
-            <a href="#">▤ &nbsp; Pembayaran</a>
-            <a href="#">▧ &nbsp; Laporan</a>
-        </nav>
+    <nav class="menu">
+        <a href="{{ route('dashboard') }}" class="active">
+            ▦ &nbsp; Dashboard
+        </a>
 
-        <div class="menu-title">Pengaturan</div>
+        <a href="{{ route('rooms.index') }}">
+            ▣ &nbsp; Data Kamar
+        </a>
 
-        <nav class="menu">
-            <a href="#">⚙ &nbsp; Pengaturan</a>
-        </nav>
-    </aside>
+        <a href="{{ route('tenants.index') }}">
+            ♙ &nbsp; Data Penghuni
+        </a>
+
+        <a href="{{ route('payments.index') }}">
+            ▤ &nbsp; Pembayaran
+        </a>
+
+        <a href="{{ route('reports.index') }}">▧ &nbsp; Laporan</a>
+    </nav>
+
+    <div class="menu-title">Pengaturan</div>
+
+    <nav class="menu">
+        <a href="#">
+            ⚙ &nbsp; Pengaturan
+        </a>
+    </nav>
+</aside>
 
     <main class="main">
 

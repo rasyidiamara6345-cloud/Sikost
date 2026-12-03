@@ -110,19 +110,28 @@ class TenantController extends Controller
             ->with('success', 'Data penyewa berhasil diperbarui.');
     }
 
-    // Menghapus data penyewa
-    public function destroy(Tenant $tenant)
-    {
-        $room = Room::findOrFail($tenant->room_id);
-
-        $tenant->delete();
-
-        $room->update([
-            'status' => 'tersedia',
-        ]);
-
+   public function destroy(Tenant $tenant)
+{
+    // Periksa apakah penghuni memiliki riwayat pembayaran
+    if ($tenant->payments()->exists()) {
         return redirect()
             ->route('tenants.index')
-            ->with('success', 'Data penyewa berhasil dihapus.');
+            ->with('error', 'Penghuni tidak dapat dihapus karena masih memiliki riwayat pembayaran.');
     }
+
+    // Ambil data kamar
+    $room = Room::findOrFail($tenant->room_id);
+
+    // Hapus data penghuni
+    $tenant->delete();
+
+    // Ubah status kamar menjadi tersedia
+    $room->update([
+        'status' => 'tersedia',
+    ]);
+
+    return redirect()
+        ->route('tenants.index')
+        ->with('success', 'Data penyewa berhasil dihapus.');
+}
 }
