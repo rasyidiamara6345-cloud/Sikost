@@ -184,14 +184,142 @@
         </div>
     </header>
 
-    <section class="content-card">
-        <h3>👤 Informasi Admin</h3>
+   
+<section class="content-card">
+    <h3>👤 Edit Profil Admin</h3>
 
-        <div class="info">
-            <strong>Nama:</strong> {{ auth()->user()->name }}<br>
-            <strong>Email:</strong> {{ auth()->user()->email }}
+    @if (session('success'))
+        <div style="background: #dcfce7; color: #15803d; padding: 12px; border-radius: 8px; margin-bottom: 18px;">
+            {{ session('success') }}
         </div>
-    </section>
+    @endif
+
+    @if ($errors->any())
+        <div style="background: #fee2e2; color: #b91c1c; padding: 12px; border-radius: 8px; margin-bottom: 18px;">
+            <ul style="padding-left: 20px;">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <form action="{{ route('settings.profile.update') }}" method="POST">
+        @csrf
+        @method('PUT')
+
+        <div style="margin-bottom: 18px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">
+                Nama Admin
+            </label>
+
+            <input
+                type="text"
+                name="name"
+                value="{{ old('name', auth()->user()->name) }}"
+                required
+                style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;"
+            >
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">
+                Email Admin
+            </label>
+
+            <input
+                type="email"
+                name="email"
+                value="{{ old('email', auth()->user()->email) }}"
+                required
+                style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;"
+            >
+        </div>
+
+        <button type="submit" style="
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        ">
+            Simpan Perubahan
+        </button>
+    </form>
+</section>
+
+
+<section class="content-card">
+    <h3>🔒 Ganti Password Admin</h3>
+
+    @if ($errors->any())
+        <div style="background: #fee2e2; color: #b91c1c; padding: 12px; border-radius: 8px; margin-bottom: 18px;">
+            <ul style="padding-left: 20px;">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <form action="{{ route('settings.password.update') }}" method="POST">
+        @csrf
+        @method('PUT')
+
+        <div style="margin-bottom: 18px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">
+                Password Lama
+            </label>
+            <input
+                type="password"
+                name="current_password"
+                required
+                style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;"
+            >
+        </div>
+
+        <div style="margin-bottom: 18px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">
+                Password Baru
+            </label>
+            <input
+                type="password"
+                name="password"
+                required
+                minlength="8"
+                style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;"
+            >
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">
+                Konfirmasi Password Baru
+            </label>
+            <input
+                type="password"
+                name="password_confirmation"
+                required
+                minlength="8"
+                style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;"
+            >
+        </div>
+
+        <button type="submit" style="
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        ">
+            Perbarui Password
+        </button>
+    </form>
+</section>
+
 
     <section class="content-card">
         <h3>⚙ Informasi Aplikasi</h3>

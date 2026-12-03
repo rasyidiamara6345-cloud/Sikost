@@ -40,4 +40,10 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/settings', [SettingsController::class, 'index'])
     ->name('settings.index');
+
+    Route::put('/settings/profile', [SettingsController::class, 'updateProfile'])
+    ->name('settings.profile.update');
+
+    Route::put('/settings/password', [SettingsController::class, 'updatePassword'])
+    ->name('settings.password.update');
 });
